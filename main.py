@@ -62,7 +62,7 @@ def C(t,v):
   if P1-B>.2 and P2-B<.5*(P1-B):return'spike_recovery',A
   if sum(1 for z in Q if z>U)<.4*len(Q):return'no_change',None
   Z=T[o:];e=len(Q);Y1=sum(Z);Y2=sum(Q);Y3=sum(z*z for z in Z);Y4=sum(z*y for z,y in zip(Z,Q));D=e*Y3-Y1*Y1;S2=(e*Y4-Y1*Y2)/D if D else 0;h=len(Q)//2;H1=M(Q[:h])if h else Q[0];H3=M(Q[h:])if h else Q[-1]
-  if S2*(Z[-1]-Z[0])>.25 and H3-H1>.2:return'sustained_rise',A
+  if S2*(Z[-1]-Z[0])>.25 and H3-H1>.15:return'sustained_rise',A
   return'step_stable',A
  return'no_change',None
 for f in os.listdir(I):
