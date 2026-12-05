@@ -1,6 +1,7 @@
 import os,json
 from math import log as G
 I=os.environ.get('MAKEFUN_INPUT_DIR','/input');O=os.environ.get('MAKEFUN_OUTPUT_DIR','/output')
+os.makedirs(O,exist_ok=True)
 def M(a):
  a=sorted(a);n=len(a);return a[n//2] if n%2 else(a[n//2-1]+a[n//2])/2
 def C(t,v):
